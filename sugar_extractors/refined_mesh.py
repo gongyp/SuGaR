@@ -48,9 +48,12 @@ def extract_mesh_and_texture_from_refined_sugar(args):
     mesh_save_path = mesh_save_path + '.obj'
     mesh_save_path = os.path.join(mesh_output_dir, mesh_save_path)
     
-    scene_name = source_path.split('/')[-2] if len(source_path.split('/')[-1]) == 0 else source_path.split('/')[-1]
-    sugar_mesh_path = os.path.join('./output/coarse_mesh/', scene_name, 
-                                refined_model_path.split('/')[-2].split('_normalconsistency')[0].replace('sugarfine', 'sugarmesh') + '.ply')
+    if hasattr(args, 'sugar_mesh_path') and args.sugar_mesh_path is not None:
+        sugar_mesh_path = args.sugar_mesh_path
+    else:
+        scene_name = source_path.split('/')[-2] if len(source_path.split('/')[-1]) == 0 else source_path.split('/')[-1]
+        sugar_mesh_path = os.path.join('./output/coarse_mesh/', scene_name,
+                                    refined_model_path.split('/')[-2].split('_normalconsistency')[0].replace('sugarfine', 'sugarmesh') + '.ply')
     
     if args.square_size is None:
         if n_gaussians_per_surface_triangle == 1:

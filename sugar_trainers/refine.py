@@ -154,22 +154,27 @@ def refined_training(args):
         sdf_sampling_proportional_to_volume = False
         
     bind_to_surface_mesh = True
+    freeze_geometry = getattr(args, 'freeze_geometry', False) if args is not None else False
     if bind_to_surface_mesh:
-        learn_surface_mesh_positions = True
+        learn_surface_mesh_positions = not freeze_geometry
         learn_surface_mesh_opacity = True
         learn_surface_mesh_scales = True
         # n_gaussians_per_surface_triangle=6  # 1, 3, 4 or 6
-        
-        use_surface_mesh_laplacian_smoothing_loss = False
-        if use_surface_mesh_laplacian_smoothing_loss:
-            surface_mesh_laplacian_smoothing_method = "uniform"  # "cotcurv", "cot", "uniform"
-            surface_mesh_laplacian_smoothing_factor = 5.  # 0.1
-        
-        use_surface_mesh_normal_consistency_loss = True
-        if use_surface_mesh_normal_consistency_loss:
-            pass
-            # surface_mesh_normal_consistency_factor = 0.1  # 0.1
-            
+
+        if freeze_geometry:
+            use_surface_mesh_laplacian_smoothing_loss = False
+            use_surface_mesh_normal_consistency_loss = False
+        else:
+            use_surface_mesh_laplacian_smoothing_loss = False
+            if use_surface_mesh_laplacian_smoothing_loss:
+                surface_mesh_laplacian_smoothing_method = "uniform"  # "cotcurv", "cot", "uniform"
+                surface_mesh_laplacian_smoothing_factor = 5.  # 0.1
+
+            use_surface_mesh_normal_consistency_loss = True
+            if use_surface_mesh_normal_consistency_loss:
+                pass
+                # surface_mesh_normal_consistency_factor = 0.1  # 0.1
+
         use_densifier = False
         densify_from_iter = 999_999
         densify_until_iter = 0

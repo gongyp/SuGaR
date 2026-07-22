@@ -40,8 +40,13 @@ if __name__ == "__main__":
     
     parser.add_argument('--gpu', type=int, default=0, help='Index of GPU device to use.')
     
-    parser.add_argument('--export_ply', type=str2bool, default=True, 
+    parser.add_argument('--export_ply', type=str2bool, default=True,
                         help='If True, export a ply files with the refined 3D Gaussians at the end of the training.')
+
+    parser.add_argument('--freeze_geometry', type=str2bool, default=False,
+                        help='If True, freeze the mesh vertices during refined training. '
+                             'Only optimizes gaussian appearance (SH colors, opacities, in-plane scales/rotations). '
+                             'Use when binding to externally provided (e.g., LiDAR) ground truth geometry.')
 
     args = parser.parse_args()
     
